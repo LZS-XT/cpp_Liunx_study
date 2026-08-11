@@ -10,7 +10,7 @@ void f()
 
 struct F
 {
-    F(int x):a(x){cout<<"构造汉书"<<endl;}
+    F(int x):a(x){cout<<"构造"<<endl;cout<<this_thread::get_id()<<endl;}
     void operator()()
     {
         cout<<"F::operator()"<<endl;
@@ -35,6 +35,8 @@ int main()
     td3.join();
     F c(10);
     thread td4(&F::f,&c);
+    
+
     td4.join();
 
     return 0;
